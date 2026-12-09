@@ -1,0 +1,12 @@
+
+<div class="container">
+  <h1>Internship Management System</h1>
+
+  <input id="title" placeholder="Internship Title">
+  <input id="company" placeholder="Company Name">
+
+  <button onclick="addInternship()">Add Internship</button>
+
+  <h2>Internship List</h2>
+  <div id="internshipList"></div>
+</div>
