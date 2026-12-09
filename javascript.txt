@@ -1,0 +1,64 @@
+
+let internships = JSON.parse(
+  localStorage.getItem("internships") || "[]"
+);
+
+function save() {
+  localStorage.setItem(
+    "internships",
+    JSON.stringify(internships)
+  );
+}
+
+function addInternship() {
+  const title = document.getElementById("title").value.trim();
+  const company = document.getElementById("company").value.trim();
+
+  if (!title || !company) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  internships.push({ title, company });
+  save();
+
+  document.getElementById("title").value = "";
+  document.getElementById("company").value = "";
+
+  displayInternships();
+}
+
+function deleteInternship(index) {
+  internships.splice(index, 1);
+  save();
+  displayInternships();
+}
+
+function displayInternships() {
+  const list = document.getElementById("internshipList");
+  list.innerHTML = "";
+
+  internships.forEach((item, index) => {
+    list.innerHTML += `
+      <div class="item">
+        <h3>${escapeHTML(item.title)}</h3>
+        <p>${escapeHTML(item.company)}</p>
+        <button onclick="deleteInternship(${index})">
+          Delete
+        </button>
+      </div>
+    `;
+  });
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+displayInternships();
